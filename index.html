@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+     <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة المحفظة والمهام الذكية</title>
+    <link rel="stylesheet" href="css.css"> 
+</head>
+
+<body>
+
+    <div id="auth-overlay" class="auth-overlay">
+        <div class="auth-box">
+            <h2 id="auth-title">تسجيل الدخول للمنصة 🔐</h2>
+            <hr>
+            
+            <form id="login-form">
+                <div class="form-control">
+                    <label>اسم المستخدم</label>
+                    <input type="text" id="login-username" required placeholder="أدخل اسم المستخدم">
+                </div>
+                <div class="form-control">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="login-password" required placeholder="أدخل كلمة المرور">
+                </div>
+                <button type="submit" class="btn-submit btn-primary">دخول 🚀</button>
+                <p class="auth-switch">ليس لديك حساب؟ <a href="#" id="go-to-register">إنشاء حساب جديد</a></p>
+            </form>
+
+            <form id="register-form" style="display: none;">
+                <div class="form-control">
+                    <label>اسم المستخدم الجديد</label>
+                    <input type="text" id="reg-username" required placeholder="اختر اسم مستخدم">
+                </div>
+                <div class="form-control">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="reg-password" required placeholder="اختر كلمة مرور قوية">
+                </div>
+                <button type="submit" class="btn-submit btn-success" style="width:100%">تسجيل الحساب 📝</button>
+                <p class="auth-switch">لديك حساب بالفعل؟ <a href="#" id="go-to-login">تسجيل الدخول</a></p>
+            </form>
+        </div>
+    </div>
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">القائمة الرئيسية 📋</div>
+        <nav class="sidebar-nav">
+            <button class="nav-btn active" data-target="home-page">🏠 الصفحة الرئيسية</button>
+            <button class="nav-btn" data-target="wallet-page">💳 المحفظة الإلكترونية</button>
+            <button class="nav-btn" data-target="about-page">ℹ️ معلومات الموقع</button>
+        </nav>
+        <button id="logout-btn" class="btn-submit btn-danger" style="margin-bottom: 10px; display:none;">تسجيل الخروج 🚪</button>
+        <button id="theme-toggle" class="btn-toggle">الوضع الداكن 🌙</button>
+    </aside>
+
+    <main class="main-content">
+
+        <section id="home-page" class="page-section active">
+            <div class="hero-banner">
+                <div class="hero-overlay">
+                    <h1>محفظة المصاريف والمهام الذكية 🚀</h1>
+                    <div class="hero-team">
+                        <span>إعداد الطلاب:</span>
+                        <strong>أحمد عبد الغفور</strong> & <strong>عبد الله نجيب</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-box">
+                <h2>مقدمة عن المنصة</h2>
+                <p>مرحباً بك في منصتنا الذكية الشاملة. تم تصميم هذا النظام ليجمع بين إدارة ميزانيتك المالية وتنظيم مهامك اليومية في مكان واحد وبواجهة مستخدم سلسة ومتجاوبة.</p>
+                <p>يمكنك الانتقال عبر الشريط الجانبي للوصول إلى المحفظة الإلكترونية لإيداع الرصيد وتسجيل عمليات الشراء، أو قراءة المزيد حول الغرض من المشروع في صفحة المعلومات.</p>
+            </div>
+        </section>
+
+        <section id="wallet-page" class="page-section">
+            <div class="container">
+                <header class="section-header">
+                    <h2>إدارة الرصيد والميزانية 💰</h2>
+                </header>
+
+                <div class="budget-setup-section">
+                    <div class="form-control-row">
+                        <input type="number" id="budget-input" placeholder="أدخل المبلغ المراد إيداعه في المحفظة" required />
+                        <button id="save-budget-btn" class="btn-submit btn-success">إيداع رصيد 💰</button>
+                        <button id="reset-budget-btn" class="btn-submit btn-danger">تصفير المحفظة 🔄</button>
+                    </div>
+                </div>
+
+                <div class="dashboard">
+                    <div class="card">
+                        <h3>المبلغ المتبقي الحالي في محفظتك</h3>
+                        <p id="total-amount">0.00 ر.ي</p>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>تسجيل عملية شراء (مصروف جديد)</h3>
+                    <form id="expense-form">
+                        <div class="form-control">
+                            <label for="text">بيان المصروف / المهمة</label>
+                            <input type="text" id="text" placeholder="مثال: شراء غداء، دفع إنترنت، كتب دراسية" required />
+                        </div>
+                        
+                        <div class="form-control">
+                            <label for="amount">المبلغ المصروف (ر.ي)</label>
+                            <input type="number" id="amount" placeholder="أدخل قيمة المبلغ" step="0.01" required />
+                        </div>
+                        
+                        <div class="form-control">
+                            <label for="category">الفئة المخصصة</label>
+                            <select id="category">
+                                <option value="طعام وشراب">طعام وشراب</option>
+                                <option value="مواصلات">مواصلات</option>
+                                <option value="تعليم ودراسة">تعليم ودراسة</option>
+                                <option value="خدمات وأخرى">خدمات وأخرى</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit btn-primary">خصم وإضافة إلى السجل 🛒</button>
+                    </form>
+                </div>
+
+                <div class="history-section">
+                    <h3>سجل العمليات اليومية (الأرشيف)</h3>
+                    <ul id="expense-list" class="list">
+                        </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="about-page" class="page-section">
+            <div class="content-box">
+                <h2>حول المشروع والغرض منه ℹ️</h2>
+                <hr>
+                <h3>الغرض من المنصة:</h3>
+                <p>يهدف هذا المشروع إلى تقديم حل تقني مبسط لمساعدة المستخدمين في مراقبة النفقات المالية الشخصية بشكل دقيق وتجنب العشوائية في الصرف، مما يساهم في تحسين الوعي المالي الفردي.</p>
+                
+                <h3>التقنيات المستخدمة:</h3>
+                <ul>
+                    <li><strong>HTML5:</strong> لبناء الهيكلية والصفحات المتعددة داخل واجهة واحدة.</li>
+                    <li><strong>CSS3:</strong> لتنسيق المظهر والتحكم الكامل بالوضع الداكن والفاتح بشكل متجاوب مع الشاشات.</li>
+                    <li><strong>JavaScript (ES6):</strong> لبناء المنطق البرمجي، العمليات الحسابية التراكمية، وإدارة التخزين المحلي.</li>
+                </ul>
+
+                <h3>فريق العمل والمطورون:</h3>
+                <p>تم تطوير هذا العمل وتصميمه بجهد مشترك وشغف برمجى بواسطة الطلاب المتميزين:</p>
+                <ul>
+                    <li>أحمد عبد الغفور</li>
+                    <li>عبد الله نجيب</li>
+                </ul>
+                <p style="text-align: center; margin-top: 30px; color: var(--primary-color); font-weight: bold;">جميع الحقوق محفوظة © 2026</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script> 
+</body>
+
+</html>
